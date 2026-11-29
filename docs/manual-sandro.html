@@ -670,12 +670,13 @@ Se estiver tudo certinho, responde um "De acordo" por aqui que eu já te envio a
 
 Inspecione o material em entrega-design/ e gere a Ordem de Serviço estruturada (OS-XXX | PROMPT-XXX | ADR-XXX) para o Agente Construtor executar no projeto Astro + Tailwind CSS aplicando o Protocolo de Transplante Fiel (Zero Rewriting) e nosso padrão completo de engenharia:
 
-1. Protocolo de Transplante Fiel (Zero Rewriting / Fidelidade 100%): É TERMINANTEMENTE PROIBIDO reescrever, simplificar, resumir, mudar nomes de classes CSS ou omitir qualquer seção, aba, modal ou script JavaScript criado pelo designer. O Astro atua como casca de produção de alta performance:
-   - Extraia e converta todas as imagens de entrega-design/ para .webp (máx. 1200px capa e 800px cards), salvando em public/images/ com width/height explícitos para CLS=0.
-   - Ajuste os caminhos de <img> e estilos para apontar para /images/...
+1. Otimização Automatizada de Mídias (web-media-standard):
+   - O Construtor deve executar no terminal: npm run otimizar:midias
+   - Esse comando processa automaticamente entrega-design/, convertendo fotos brutas (PNG/JPG) para .webp em public/images/ (máx. 1280px capa e 800px cards com recorte de margens vazias), preservando .svg vetoriais e gerando o kit canônico de favicons em public/ (favicon-48.png para Googlebot, favicon.webp e favicon.ico).
+2. Protocolo de Transplante Fiel (Zero Rewriting / Fidelidade 100%): É TERMINANTEMENTE PROIBIDO reescrever, simplificar, resumir, mudar nomes de classes CSS ou omitir qualquer seção, aba, modal ou script JavaScript criado pelo designer. O Astro atua como casca de produção de alta performance:
    - Faça o transplante de 100% do DOM HTML, CSS e JavaScript do rascunho.html diretamente para o Astro (em src/pages/index.astro ou componentes fiéis), garantindo paridade visual e funcional absoluta de 100% com o rascunho original do designer.
+   - Garanta que as imagens apontem para /images/... com width/height explícitos para CLS=0, loading="lazy" abaixo da dobra e preload com fetchpriority="high" na imagem Hero.
    - Mantenha exatamente as fontes do Google Fonts declaradas no rascunho (injetando no slot 'fonts' do BaseLayout.astro).
-2. Padrão de Mídia (web-media-standard): loading="lazy" abaixo da dobra, preload com fetchpriority="high" na imagem Hero e gerar o kit de favicons (WebP + PNG 48x48 + favicon.ico).
 3. Captura e WhatsApp: conectar todos os CTAs ao src/config/site.ts. Se o rascunho contiver formulário de lead/contato, garanta o envio e redirecionamento direto para o WhatsApp oficial com a mensagem montada.
 4. Auditoria Cirúrgica (surgical-eye-audit + mobile-web-first): validar alvos de toque mínimos de 48x48px, zero overflow horizontal em 360px-390px e contraste adequado.
 5. Chave Geral de Produção, SEO Local e Arquivos de Infra:
