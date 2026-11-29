@@ -1170,12 +1170,13 @@ Inspecione o material em entrega-design/ e gere a Ordem de Serviço estruturada 
    - Faça o transplante de 100% do DOM HTML, CSS e JavaScript do rascunho.html diretamente para o Astro (em src/pages/index.astro ou componentes fiéis), garantindo paridade visual e funcional absoluta de 100% com o rascunho original do designer.
    - Garanta que as imagens apontem para /images/... com width/height explícitos para CLS=0, loading="lazy" abaixo da dobra e preload com fetchpriority="high" na imagem Hero.
    - Mantenha exatamente as fontes do Google Fonts declaradas no rascunho (injetando no slot 'fonts' do BaseLayout.astro).
-3. Captura e WhatsApp: conectar todos os CTAs ao src/config/site.ts. Se o rascunho contiver formulário de lead/contato, garanta o envio e redirecionamento direto para o WhatsApp oficial com a mensagem montada.
+3. Centralização Categórica do WhatsApp: substituir qualquer link fictício de WhatsApp ou telefone vindo do rascunho.html, conectando todos os botões, CTAs e links de ação à função buildWhatsAppUrl(siteConfig.whatsapp, siteConfig.mensagemPadrao) lendo direto de src/config/site.ts.
 4. Auditoria Cirúrgica (surgical-eye-audit + mobile-web-first): validar alvos de toque mínimos de 48x48px, zero overflow horizontal em 360px-390px e contraste adequado.
 5. Chave Geral de Produção, SEO Local e Arquivos de Infra:
-   - Adicione em src/config/site.ts os campos emProducao (começando como false) e siteUrl (começando com a URL provisória .pages.dev).
-   - Gere os arquivos robots.txt, sitemap.xml e llms.txt dinamicamente (src/pages/robots.txt.ts, sitemap.xml.ts e llms.txt.ts) lendo direto do site.ts: enquanto emProducao for false, bloqueie a indexação do Google (Disallow: / e meta noindex) sem bloquear o WhatsApp Preview (Open Graph); quando virar true, libere tudo com a URL oficial.
-   - Preencha título, meta description, Open Graph e Schema.org (LocalBusiness em JSON-LD) no BaseLayout.astro, além de site.webmanifest e humans.txt em public/.
+   - Configure em src/config/site.ts os dados reais: nomeEmpresa, cidade, endereco, tipoNegocio (Schema.org), whatsapp, mensagemPadrao, siteUrl (.pages.dev) e emProducao: false.
+   - O BaseLayout.astro já injeta automaticamente o Schema.org LocalBusiness (JSON-LD para Google Maps e Rich Snippets) e as tags Open Graph com 1200x630 para miniatura instantânea no WhatsApp.
+   - Enquanto emProducao for false, o meta noindex bloqueia a indexação prematura no Google sem bloquear a pré-visualização no WhatsApp; ao virar true, libere tudo com o domínio oficial .com.br.
+   - Gere dinamicamente robots.txt, sitemap.xml e llms.txt lendo do site.ts, mantendo site.webmanifest e humans.txt em public/.
 6. Purga Pré-Git (autonomous-deadcode-purger): após validar que tudo está funcionando em public/images/, purgar código morto, CSS zumbi, console.log e o rascunho.html/fotos brutas de entrega-design/ (preservando sempre entrega-design/LEIA-ME.txt, .agents/**, AGENTS.md, GEMINI.md e PROJECT_STATE.md).
 
 Ao final, peça ao Construtor para rodar npm.cmd run build, confirmar Exit Code 0 e atualizar o PROJECT_STATE.md (liberando a trava de concorrência).</pre>
